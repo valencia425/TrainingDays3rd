@@ -1,0 +1,37 @@
+
+#include <vector>
+#include <queue>
+using namespace std;
+
+struct Node {
+    int data;
+    Node* left;
+    Node* right;
+    Node(int val) : data(val), left(nullptr), right(nullptr) {}
+};
+
+class Solution {
+public:
+    vector<int> rightView(Node *root) {
+        vector<int> ans;
+        if (root == NULL)
+            return ans;
+        queue<Node*> q;
+        q.push(root);
+        while (!q.empty()) {
+            int size = q.size();
+            for (int i = 0; i < size; i++) {
+                Node* curr = q.front();
+                q.pop();
+                // Last node of the current level
+                if (i == size - 1)
+                    ans.push_back(curr->data);
+                if (curr->left)
+                    q.push(curr->left);
+                if (curr->right)
+                    q.push(curr->right);
+            }
+        }
+        return ans;
+    }
+};
